@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1d4a3b"/>
+      <stop offset="100%" stop-color="#0d1b17"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="14" fill="url(#bg)"/>
+  <rect x="2.5" y="2.5" width="59" height="59" rx="12" fill="none" stroke="#8fb8a3" stroke-opacity="0.35" stroke-width="1.5"/>
+  <text x="50%" y="53%" dominant-baseline="central" text-anchor="middle"
+        font-family="Georgia, 'Times New Roman', serif" font-size="31" font-weight="400"
+        letter-spacing="-1" fill="#f5f2ec">PA</text>
+</svg>
