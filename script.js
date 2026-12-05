@@ -64,3 +64,53 @@ function updateTimelineProgress() {
 window.addEventListener("scroll", updateTimelineProgress, { passive: true });
 window.addEventListener("resize", updateTimelineProgress, { passive: true });
 updateTimelineProgress();
+
+// Off the clock carousel + lightbox
+const otcTrack = document.getElementById("otcTrack");
+const otcPrev = document.getElementById("otcPrev");
+const otcNext = document.getElementById("otcNext");
+if (otcTrack && otcPrev && otcNext) {
+  const step = () => Math.max(300, otcTrack.clientWidth * 0.7);
+  otcPrev.addEventListener("click", () => otcTrack.scrollBy({ left: -step(), behavior: "smooth" }));
+  otcNext.addEventListener("click", () => otcTrack.scrollBy({ left: step(), behavior: "smooth" }));
+}
+
+const otcCards = Array.from(document.querySelectorAll(".otc-card"));
+const lightbox = document.getElementById("lightbox");
+const lbImg = document.getElementById("lbImg");
+const lbTitle = document.getElementById("lbTitle");
+const lbSub = document.getElementById("lbSub");
+const lbClose = document.getElementById("lbClose");
+const lbPrev = document.getElementById("lbPrev");
+const lbNext = document.getElementById("lbNext");
+let lbIndex = 0;
+
+function showLightbox(idx) {
+  lbIndex = (idx + otcCards.length) % otcCards.length;
+  const c = otcCards[lbIndex];
+  lbImg.src = c.dataset.img;
+  lbImg.alt = c.dataset.title;
+  lbTitle.textContent = c.dataset.title;
+  lbSub.textContent = c.dataset.sub;
+  lightbox.classList.add("open");
+  lightbox.setAttribute("aria-hidden", "false");
+  document.body.style.overflow = "hidden";
+}
+function closeLightbox() {
+  lightbox.classList.remove("open");
+  lightbox.setAttribute("aria-hidden", "true");
+  document.body.style.overflow = "";
+}
+if (lightbox && otcCards.length) {
+  otcCards.forEach((c, i) => c.addEventListener("click", () => showLightbox(i)));
+  lbClose.addEventListener("click", closeLightbox);
+  lbPrev.addEventListener("click", () => showLightbox(lbIndex - 1));
+  lbNext.addEventListener("click", () => showLightbox(lbIndex + 1));
+  lightbox.addEventListener("click", (e) => { if (e.target === lightbox) closeLightbox(); });
+  document.addEventListener("keydown", (e) => {
+    if (!lightbox.classList.contains("open")) return;
+    if (e.key === "Escape") closeLightbox();
+    if (e.key === "ArrowLeft") showLightbox(lbIndex - 1);
+    if (e.key === "ArrowRight") showLightbox(lbIndex + 1);
+  });
+}

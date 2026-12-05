@@ -20,6 +20,7 @@
         <a href="#about">About</a>
         <a href="#ventures">Ventures</a>
         <a href="#experience">Experience</a>
+        <a href="#off-the-clock">Off the clock</a>
         <a href="#faq">Q&amp;A</a>
         <a href="#contact" class="nav-btn">Get in touch</a>
       </nav>
@@ -402,6 +403,76 @@
       </div>
     </div>
   </section>
+
+  <!-- OFF THE CLOCK -->
+  <section class="section otc" id="off-the-clock">
+    <div class="container">
+      <div class="otc-head reveal">
+        <div>
+          <p class="eyebrow light">Off the clock</p>
+          <h2 class="display light">Outside the classroom.</h2>
+          <p class="otc-sub">Early mornings on the water, winter days in the trees, ridge hikes, and twilight rounds with friends.</p>
+        </div>
+        <div class="otc-controls" aria-label="Scroll gallery">
+          <span class="otc-hint">swipe &rarr;</span>
+          <button class="otc-btn" id="otcPrev" aria-label="Previous photo">&lsaquo;</button>
+          <button class="otc-btn" id="otcNext" aria-label="Next photo">&rsaquo;</button>
+        </div>
+      </div>
+
+      <div class="otc-track reveal" id="otcTrack">
+        <button class="otc-card" data-img="images/off-rowing.jpg" data-title="Rowing" data-sub="Early mornings on the water · BC Men's Club Crew">
+          <img src="images/off-rowing.jpg" alt="Rowing on the river" style="object-position: center 45%;" />
+          <div class="otc-overlay">
+            <h3>Rowing</h3>
+            <p>On the water</p>
+            <span class="otc-pill">View photo &rarr;</span>
+          </div>
+        </button>
+
+        <button class="otc-card" data-img="images/off-skiing.jpg" data-title="Skiing" data-sub="East Coast powder days &amp; Vermont Adaptive">
+          <img src="images/off-skiing.jpg" alt="Skiing in snow-covered trees" style="object-position: center 22%;" />
+          <div class="otc-overlay">
+            <h3>Skiing</h3>
+            <p>East Coast winters</p>
+            <span class="otc-pill">View photo &rarr;</span>
+          </div>
+        </button>
+
+        <button class="otc-card" data-img="images/off-hiking.jpg" data-title="Hiking" data-sub="Backpacking New England ridges">
+          <img src="images/off-hiking.jpg" alt="Hiking along a mountain ridge" style="object-position: center 45%;" />
+          <div class="otc-overlay">
+            <h3>Hiking</h3>
+            <p>New England ridges</p>
+            <span class="otc-pill">View photo &rarr;</span>
+          </div>
+        </button>
+
+        <button class="otc-card" data-img="images/off-golf.jpg" data-title="Golf" data-sub="Twilight rounds with friends">
+          <img src="images/off-golf.jpg" alt="Sunset golf round on the green" style="object-position: center 55%;" />
+          <div class="otc-overlay">
+            <h3>Golf</h3>
+            <p>Twilight rounds</p>
+            <span class="otc-pill">View photo &rarr;</span>
+          </div>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- LIGHTBOX -->
+  <div class="lightbox" id="lightbox" aria-hidden="true" role="dialog" aria-label="Photo viewer">
+    <button class="lb-close" id="lbClose" aria-label="Close">&times;</button>
+    <button class="lb-nav lb-prev" id="lbPrev" aria-label="Previous">&lsaquo;</button>
+    <figure class="lb-figure">
+      <img id="lbImg" src="" alt="" />
+      <figcaption>
+        <strong id="lbTitle"></strong>
+        <span id="lbSub"></span>
+      </figcaption>
+    </figure>
+    <button class="lb-nav lb-next" id="lbNext" aria-label="Next">&rsaquo;</button>
+  </div>
 
   <!-- FAQ -->
   <section class="section" id="faq">
