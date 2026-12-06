@@ -326,7 +326,7 @@ h1 em { color: var(--sage); }
   transition: transform .35s ease, border-color .3s ease, box-shadow .35s ease;
 }
 @media (min-width: 1120px) {
-  .otc-card { flex: 0 0 calc((100% - 66px) / 4); min-width: 255px; }
+  .otc-card { flex: 0 0 285px; }
 }
 .otc-card:hover {
   transform: translateY(-4px); border-color: rgba(143,184,163,.45);
